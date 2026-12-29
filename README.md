@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Jasmin & Braise
 
 Application Symfony 7.4 pour un restaurant : les clients commandent en ligne ou réservent une table, les administrateurs gèrent le tout depuis un tableau de bord.
@@ -129,4 +128,4 @@ Bibliothèques incluses dans `public` : Bootstrap et Bootstrap Icons (MIT), Char
 =======
 # projet-resto-symfony
 Application web de gestion de restaurant développée avec Symfony 7.4 : gestion des plats, commandes, réservations et tableau de bord administrateur.
->>>>>>> 6aaf5036f28b05d42e3e1e96e1db35ea5bd0a800
+
