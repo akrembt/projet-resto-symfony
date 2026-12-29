@@ -1,0 +1,8 @@
+{% set messages = app.flashes %}
+{% if messages %}
+<div class="container messages">
+    {% for type, liste in messages %}{% for m in liste %}
+        <div class="alert alert-{{ type == 'danger' ? 'danger' : 'success' }}" role="{{ type == 'danger' ? 'alert' : 'status' }}"><i class="bi bi-{{ type == 'danger' ? 'exclamation-circle' : 'check-circle' }}" aria-hidden="true"></i> {{ m }}</div>
+    {% endfor %}{% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,2 @@
+{%- set icones = {en_attente: 'hourglass-split', en_preparation: 'fire', prete: 'bag-check', terminee: 'check-circle', confirmee: 'calendar-check', honoree: 'check-circle', annulee: 'x-circle'} -%}
+<span class="statut statut-{{ statut.value|replace({'_': '-'}) }}"><i class="bi bi-{{ icones[statut.value] }}" aria-hidden="true"></i> {{ statut.libelle }}</span>

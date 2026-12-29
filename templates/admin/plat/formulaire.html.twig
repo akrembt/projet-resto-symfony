@@ -1,0 +1,10 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}{{ plat.id ? 'Modifier le plat' : 'Ajouter un plat' }}{% endblock %}
+{% block body %}
+<div class="etroit-gauche">
+    {% if plat.image %}<div class="apercu">{{ include('partials/_assiette.html.twig') }}<p class="secondaire mb-0">Photo actuelle. Envoyez un fichier pour la remplacer.</p></div>{% endif %}
+    {{ form_start(form) }}{{ form_widget(form) }}
+        <div class="mt-4"><button class="btn btn-primary">Enregistrer</button> <a class="lien ms-3" href="{{ path('admin_plat') }}">Annuler</a></div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

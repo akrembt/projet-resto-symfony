@@ -1,0 +1,21 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Catégories{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_categorie_ajouter') }}">Ajouter une catégorie</a>{% endblock %}
+{% block body %}
+{% if categories|length == 0 %}<p class="vide-message">Aucune catégorie. Créez-en une avant d'ajouter des plats.</p>{% else %}
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Position</th><th>Nom</th><th>Description</th><th class="text-end">Plats</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+    {% for c in categories %}
+        <tr>
+            <td>{{ c.position }}</td>
+            <td><strong>{{ c.nom }}</strong></td>
+            <td>{{ c.description }}</td>
+            <td class="text-end">{{ c.plats|length }}</td>
+            <td class="actions">{{ include('admin/_modifier.html.twig', {url: path('admin_categorie_modifier', {id: c.id}), nom: c.nom}) }}{{ include('admin/_supprimer.html.twig', {url: path('admin_categorie_supprimer', {id: c.id}), nom: c.nom}) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

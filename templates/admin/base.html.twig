@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block body_class %}admin{% endblock %}
+{% block page %}
+{% set menu = {admin_accueil: ['speedometer2', 'Tableau de bord'], admin_commande: ['receipt', 'Commandes'], admin_reservation: ['calendar3', 'Réservations'], admin_plat: ['egg-fried', 'Plats'], admin_categorie: ['tags', 'Catégories'], admin_table: ['grid-3x3-gap', 'Tables'], admin_client: ['people', 'Clients']} %}
+<div class="admin-barre d-lg-none"><span class="marque">{{ resto.nom }}</span><button class="btn btn-clair btn-sm" data-bs-toggle="offcanvas" data-bs-target="#lateral" aria-controls="lateral"><i class="bi bi-list" aria-hidden="true"></i> Menu</button></div>
+<div class="admin-grille">
+    <aside class="offcanvas-lg offcanvas-start lateral" tabindex="-1" id="lateral" aria-label="Menu d'administration">
+        <a class="marque d-none d-lg-block" href="{{ path('admin_accueil') }}">{{ resto.nom }}</a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#lateral" aria-label="Fermer"></button>
+        <nav><ul>
+            {% for r, m in menu %}<li><a href="{{ path(r) }}"{{ app.current_route starts with r ? ' aria-current="page"' }}><i class="bi bi-{{ m[0] }}" aria-hidden="true"></i> {{ m[1] }}</a></li>{% endfor %}
+        </ul></nav>
+        <div class="lateral-pied"><a href="{{ path('app_accueil') }}">Voir le site</a>{{ include('partials/_deconnexion.html.twig') }}</div>
+    </aside>
+    <main id="contenu" class="admin-contenu">
+        <div class="admin-titre"><h1>{% block titre %}{% endblock %}</h1><div class="d-flex flex-wrap gap-2">{% block actions %}{% endblock %}</div></div>
+        {{ include('partials/_messages.html.twig') }}
+        {% block body %}{% endblock %}
+    </main>
+</div>
+{% endblock %}
+{% block title %}{{ block('titre')|striptags|trim }}, administration{% endblock %}

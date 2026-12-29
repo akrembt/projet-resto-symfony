@@ -1,0 +1,42 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block js %}<script src="{{ asset('vendor/chart.umd.min.js') }}" defer></script><script src="{{ asset('js/statistiques.js') }}" defer></script>{% endblock %}
+{% block body %}
+<div class="deux-colonnes egales">
+    <section>
+        <h2 class="h4">Commandes à traiter</h2>
+        {% if commandes is empty %}<p class="secondaire">Rien en attente.</p>{% else %}
+        <table class="table align-middle"><tbody>{% for c in commandes %}<tr><td><a href="{{ path('admin_commande_voir', {id: c.id}) }}">{{ c.reference }}</a><br><span class="secondaire">{{ c.client.nomComplet }}</span></td><td>{{ include('partials/_statut.html.twig', {statut: c.statut}) }}</td><td class="text-end">{{ c.creeLe|date('d/m H:i') }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+    </section>
+    <section>
+        <h2 class="h4">Prochaines réservations</h2>
+        {% if reservations is empty %}<p class="secondaire">Aucune réservation à venir.</p>{% else %}
+        <table class="table align-middle"><tbody>{% for r in reservations %}<tr><td>{{ r.debut|date('d/m H:i') }}<br><span class="secondaire">{{ r.client.nomComplet }}, {{ r.personnes }} pers.</span></td><td>{{ include('partials/_statut.html.twig', {statut: r.statut}) }}</td><td class="text-end">Table {{ r.table.numero }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+    </section>
+</div>
+
+<div class="admin-titre mt-5"><h2>Statistiques</h2>
+    <div class="btn-group" role="group" aria-label="Période">{% for p in periodes %}<a class="btn btn-outline-secondary{{ p == periode ? ' active' }}"{{ p == periode ? ' aria-current="true"' }} href="{{ path('admin_accueil', {periode: p}) }}">{{ p }} jours</a>{% endfor %}</div></div>
+<dl class="chiffres">
+    <div><dt>Chiffre d'affaires</dt><dd>{{ stats.chiffreAffaires|dt }}</dd></div>
+    <div><dt>Commandes</dt><dd>{{ stats.nbCommandes }}</dd></div>
+    <div><dt>Panier moyen</dt><dd>{{ stats.panierMoyen|dt }}</dd></div>
+    <div><dt>Couverts réservés</dt><dd>{{ stats.couvertsReserves }}</dd></div>
+    <div><dt>Clients inscrits</dt><dd>{{ stats.nbClients }}</dd></div>
+</dl>
+{% macro graphique(titre, type, unite, donnees) %}
+<figure class="graphique">
+    <figcaption>{{ titre }}</figcaption>
+    <div class="toile toile-{{ type }}"><canvas role="img" aria-label="{{ titre }}" data-type="{{ type }}" data-unite="{{ unite }}" data-valeurs="{{ donnees|json_encode }}" data-noms="{{ donnees|keys|json_encode }}"></canvas></div>
+    <details><summary>Voir les chiffres</summary><table class="table table-sm"><tbody>{% for nom, v in donnees %}<tr><td>{{ nom }}</td><td class="text-end">{{ unite == 'DT' ? v|dt : v }}</td></tr>{% endfor %}</tbody></table></details>
+</figure>
+{% endmacro %}
+{{ _self.graphique("Chiffre d'affaires par jour", 'jours', 'DT', stats.parJour) }}
+<div class="deux-colonnes egales">
+    {% if stats.plats %}{{ _self.graphique('Plats les plus commandés', 'barres', 'portions', stats.plats) }}{% endif %}
+    {{ _self.graphique('Couverts réservés par jour de la semaine', 'colonnes', 'couverts', stats.couverts) }}
+</div>
+<h3 class="h5 mt-4">Commandes par statut</h3>
+<ul class="repartition">{% for s in stats.statuts %}<li><a href="{{ path('admin_commande', {statut: s.statut.value}) }}">{{ include('partials/_statut.html.twig', {statut: s.statut}) }}</a> <strong>{{ s.nombre }}</strong></li>{% endfor %}</ul>
+<p class="secondaire">Les commandes et réservations annulées ne sont pas comptées dans les chiffres et graphiques.</p>
+{% endblock %}

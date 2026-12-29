@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ resto.nom }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}Restaurant tunisien à Tunis : commandez en ligne ou réservez votre table.{% endblock %}">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    {% block css %}{% endblock %}
+    <script src="{{ asset('vendor/bootstrap.bundle.min.js') }}" defer></script>
+    <script src="{{ asset('js/app.js') }}" defer></script>
+    {% block js %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="visually-hidden-focusable evitement" href="#contenu">Aller au contenu</a>
+{% block page %}
+    <header class="entete">
+        <nav class="navbar navbar-expand-lg container" aria-label="Navigation principale">
+            <a class="navbar-brand marque" href="{{ path('app_accueil') }}">{{ resto.nom }}</a>
+            <a class="panier-lien order-lg-3" href="{{ path('app_panier') }}">
+                <i class="bi bi-basket2" aria-hidden="true"></i> Panier{% if panier.nombre %} <span class="compteur">{{ panier.nombre }}</span>{% endif %}
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+            <div class="collapse navbar-collapse order-lg-2" id="menu">
+                {% set route = app.current_route|default('') %}
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link{{ route in ['app_carte', 'app_plat'] ? ' active' }}" href="{{ path('app_carte') }}">La carte</a></li>
+                    <li class="nav-item"><a class="nav-link{{ route starts with 'app_reserver' ? ' active' }}" href="{{ path('app_reserver') }}">Réserver une table</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('admin_accueil') }}">Administration</a></li>
+                    {% endif %}
+                    {% if app.user %}
+                        <li class="nav-item"><a class="nav-link{{ route starts with 'app_compte' ? ' active' }}" href="{{ path('app_compte_commandes') }}">Mon compte</a></li>
+                        <li class="nav-item">{{ include('partials/_deconnexion.html.twig') }}</li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_connexion') }}">Se connecter</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main id="contenu">
+        {{ include('partials/_messages.html.twig') }}
+        {% block body %}{% endblock %}
+    </main>
+    <footer class="pied">
+        <div class="container">
+            <p class="marque mb-0">{{ resto.nom }}</p>
+            <p class="mb-0">{{ resto.adresse }}<br><a href="tel:{{ resto.telephone|replace({' ': ''}) }}">{{ resto.telephone }}</a><br><a href="mailto:{{ resto.email }}">{{ resto.email }}</a></p>
+            <p class="mb-0">Du mardi au dimanche<br>12:00 à 14:30, 19:00 à 22:00<br>Fermé le lundi</p>
+        </div>
+    </footer>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+<span class="assiette {{ classe|default('') }}">
+    {%- if plat.image -%}
+        <img src="{{ asset('uploads/plats/' ~ plat.image) }}" alt="{{ plat.nom }}" width="600" height="600"{{ chargement|default('lazy') == 'lazy' ? ' loading="lazy"' }}>
+    {%- else -%}
+        <span class="vide"><i class="bi bi-egg-fried" aria-hidden="true"></i></span>
+    {%- endif -%}
+</span>

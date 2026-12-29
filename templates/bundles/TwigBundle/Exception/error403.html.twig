@@ -1,0 +1,3 @@
+{% extends 'base.html.twig' %}
+{% block title %}Accès refusé, {{ resto.nom }}{% endblock %}
+{% block body %}<div class="container section etroit"><h1>Accès refusé</h1><p>Cette page est réservée, ou votre formulaire a expiré. Rechargez la page et recommencez.</p><p><a class="lien" href="{{ path('app_accueil') }}">Retour à l'accueil</a></p></div>{% endblock %}

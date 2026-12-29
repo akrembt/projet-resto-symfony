@@ -1,0 +1,8 @@
+<form method="post" action="{{ path('app_panier_ajouter', {id: plat.id}) }}" class="ajouter">
+    <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+    {% if quantite|default(false) %}
+        <label class="form-label mb-0" for="quantite">Quantité</label>
+        <input class="form-control quantite" id="quantite" type="number" name="quantite" value="1" min="1" max="20">
+    {% endif %}
+    <button class="btn btn-primary{{ quantite|default(false) ? '' : ' btn-sm' }}">Ajouter<span class="visually-hidden"> {{ plat.nom }}</span></button>
+</form>

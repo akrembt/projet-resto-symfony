@@ -1,0 +1,10 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}{{ client.nomComplet }}{% endblock %}
+{% block actions %}<a class="btn btn-secondary" href="{{ path('admin_client_modifier', {id: client.id}) }}">Modifier</a>{% endblock %}
+{% block body %}
+<p>{{ client.email }}<br>{{ client.telephone }}{% if client.adresse %}<br>{{ client.adresse }}{% endif %}<br>Inscrit le {{ client.creeLe|date('d/m/Y') }}{% if not client.actif %}. <strong>Compte désactivé</strong>{% endif %}</p>
+<h2 class="h4 mt-4">Commandes</h2>
+{% if client.commandes is empty %}<p class="secondaire">Aucune commande.</p>{% else %}<div class="table-responsive"><table class="table"><tbody>{% for c in client.commandes|slice(0, 20) %}<tr><td><a href="{{ path('admin_commande_voir', {id: c.id}) }}">{{ c.reference }}</a></td><td>{{ c.creeLe|date('d/m/Y H:i') }}</td><td>{{ include('partials/_statut.html.twig', {statut: c.statut}) }}</td><td class="text-end">{{ c.total|dt }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<h2 class="h4 mt-4">Réservations</h2>
+{% if client.reservations is empty %}<p class="secondaire">Aucune réservation.</p>{% else %}<div class="table-responsive"><table class="table"><tbody>{% for r in client.reservations|slice(0, 20) %}<tr><td>{{ r.debut|date('d/m/Y H:i') }}</td><td>{{ r.personnes }} personne{{ r.personnes > 1 ? 's' }}</td><td>Table {{ r.table.numero }}</td><td>{{ include('partials/_statut.html.twig', {statut: r.statut}) }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}

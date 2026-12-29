@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Commande {{ commande.reference }}{% endblock %}
+{% block actions %}
+{% for s in commande.statut.suivants %}
+<form method="post" action="{{ path('admin_commande_statut', {id: commande.id}) }}"{{ s.value == 'annulee' ? ' data-confirmer="Annuler cette commande ?"' }}>
+    <input type="hidden" name="_token" value="{{ csrf_token('statut') }}"><input type="hidden" name="statut" value="{{ s.value }}">
+    <button class="btn btn-{{ s.value == 'annulee' ? 'outline-danger' : 'primary' }}">{{ {en_preparation: 'Lancer la préparation', prete: 'Marquer prête', terminee: 'Remettre au client', annulee: 'Annuler'}[s.value] }}</button>
+</form>
+{% endfor %}
+{% if commande.statut.value == 'annulee' %}{{ include('admin/_supprimer.html.twig', {url: path('admin_commande_supprimer', {id: commande.id}), nom: 'la commande ' ~ commande.reference}) }}{% endif %}
+{% endblock %}
+{% block body %}
+<p>{{ include('partials/_statut.html.twig', {statut: commande.statut}) }}</p>
+<div class="deux-colonnes">
+    <div>{{ include('partials/_lignes_commande.html.twig') }}{% if commande.note %}<p><strong>Remarque du client :</strong> {{ commande.note }}</p>{% endif %}</div>
+    <aside class="encadre"><h2 class="h5"><a href="{{ path('admin_client_voir', {id: commande.client.id}) }}">{{ commande.client.nomComplet }}</a></h2><p class="mb-0">{{ commande.telephone }}<br>{{ commande.mode.libelle }}{% if commande.adresseLivraison %}<br>{{ commande.adresseLivraison }}{% endif %}<br>Reçue le {{ commande.creeLe|date('d/m/Y H:i') }}</p></aside>
+</div>
+{% endblock %}

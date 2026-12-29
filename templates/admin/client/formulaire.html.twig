@@ -1,0 +1,9 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}{{ client.id ? 'Modifier le client' : 'Ajouter un client' }}{% endblock %}
+{% block body %}
+<div class="etroit-gauche">
+    {{ form_start(form) }}{{ form_widget(form) }}
+        <div class="mt-4"><button class="btn btn-primary">Enregistrer</button> <a class="lien ms-3" href="{{ path('admin_client') }}">Annuler</a></div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

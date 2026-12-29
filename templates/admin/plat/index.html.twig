@@ -1,0 +1,24 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Plats{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_plat_ajouter') }}">Ajouter un plat</a>{% endblock %}
+{% block body %}
+{{ include('admin/_recherche.html.twig', {placeholder: 'Nom ou ingrédient'}) }}
+{% if plats|length == 0 %}<p class="vide-message">Aucun plat trouvé.</p>{% else %}
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Photo</th><th>Nom</th><th>Catégorie</th><th class="text-end">Prix</th><th>État</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+    {% for plat in plats %}
+        <tr>
+            <td>{{ include('partials/_assiette.html.twig', {classe: 'mini'}) }}</td>
+            <td><strong>{{ plat.nom }}</strong><br>{{ include('partials/_etiquettes.html.twig') }}</td>
+            <td>{{ plat.categorie.nom }}</td>
+            <td class="text-end">{{ plat.prix|dt }}</td>
+            <td>{{ plat.disponible ? 'Disponible' : 'Indisponible' }}{{ plat.misEnAvant ? ', en page d\'accueil' }}</td>
+            <td class="actions">{{ include('admin/_modifier.html.twig', {url: path('admin_plat_modifier', {id: plat.id}), nom: plat.nom}) }}{{ include('admin/_supprimer.html.twig', {url: path('admin_plat_supprimer', {id: plat.id}), nom: plat.nom}) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{{ include('partials/_pagination.html.twig', {liste: plats}) }}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Commandes{% endblock %}
+{% block actions %}{% endblock %}
+{% block body %}
+<form method="get" class="barre-filtres">
+    <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Référence ou client" aria-label="Référence ou client">
+    <select class="form-select" name="statut" aria-label="Statut"><option value="">Tous les statuts</option>{% for s in statuts %}<option value="{{ s.value }}"{{ s == statut ? ' selected' }}>{{ s.libelle }}</option>{% endfor %}</select>
+    <button class="btn btn-secondary">Filtrer</button>
+</form>
+{% if commandes|length == 0 %}<p class="vide-message">Aucune commande ne correspond.</p>{% else %}
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Référence</th><th>Date</th><th>Client</th><th>Mode</th><th>Statut</th><th class="text-end">Total</th></tr></thead>
+    <tbody>
+    {% for c in commandes %}
+        <tr>
+            <td><a href="{{ path('admin_commande_voir', {id: c.id}) }}"><strong>{{ c.reference }}</strong></a></td>
+            <td>{{ c.creeLe|date('d/m/Y H:i') }}</td>
+            <td>{{ c.client.nomComplet }}</td>
+            <td>{{ c.mode.libelle }}</td>
+            <td>{{ include('partials/_statut.html.twig', {statut: c.statut}) }}</td>
+            <td class="text-end">{{ c.total|dt }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{{ include('partials/_pagination.html.twig', {liste: commandes}) }}
+{% endif %}
+{% endblock %}

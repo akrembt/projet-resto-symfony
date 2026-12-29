@@ -1,0 +1,21 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Tables{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_table_ajouter') }}">Ajouter une table</a>{% endblock %}
+{% block body %}
+{% if tables|length == 0 %}<p class="vide-message">Aucune table. Sans table, les clients ne peuvent pas réserver.</p>{% else %}
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Numéro</th><th class="text-end">Places</th><th>Emplacement</th><th>État</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+    {% for t in tables %}
+        <tr>
+            <td><strong>Table {{ t.numero }}</strong></td>
+            <td class="text-end">{{ t.places }}</td>
+            <td>{{ t.emplacement.libelle }}</td>
+            <td>{{ t.enService ? 'En service' : 'Hors service' }}</td>
+            <td class="actions">{{ include('admin/_modifier.html.twig', {url: path('admin_table_modifier', {id: t.id}), nom: 'la table ' ~ t.numero}) }}{{ include('admin/_supprimer.html.twig', {url: path('admin_table_supprimer', {id: t.id}), nom: 'la table ' ~ t.numero}) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

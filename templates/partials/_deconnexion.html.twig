@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_deconnexion') }}">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+    <button class="nav-link">Se déconnecter</button>
+</form>

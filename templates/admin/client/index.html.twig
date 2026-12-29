@@ -1,0 +1,24 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Clients{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_client_ajouter') }}">Ajouter un client</a>{% endblock %}
+{% block body %}
+{{ include('admin/_recherche.html.twig', {placeholder: 'Nom, e-mail ou téléphone'}) }}
+{% if clients|length == 0 %}<p class="vide-message">Aucun client trouvé.</p>{% else %}
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Nom</th><th>E-mail</th><th>Téléphone</th><th>Inscrit le</th><th>Compte</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+    {% for c in clients %}
+        <tr>
+            <td><a href="{{ path('admin_client_voir', {id: c.id}) }}"><strong>{{ c.nomComplet }}</strong></a></td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.telephone }}</td>
+            <td>{{ c.creeLe|date('d/m/Y') }}</td>
+            <td>{{ c.actif ? 'Actif' : 'Désactivé' }}</td>
+            <td class="actions">{{ include('admin/_modifier.html.twig', {url: path('admin_client_modifier', {id: c.id}), nom: c.nomComplet}) }}{{ include('admin/_supprimer.html.twig', {url: path('admin_client_supprimer', {id: c.id}), nom: c.nomComplet}) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{{ include('partials/_pagination.html.twig', {liste: clients}) }}
+{% endif %}
+{% endblock %}

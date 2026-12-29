@@ -1,0 +1,3 @@
+{% extends 'base.html.twig' %}
+{% block title %}Trop de tentatives, {{ resto.nom }}{% endblock %}
+{% block body %}<div class="container section etroit"><h1>Trop de tentatives</h1><p>Attendez un peu avant de recommencer.</p><p><a class="lien" href="{{ path('app_accueil') }}">Retour à l'accueil</a></p></div>{% endblock %}

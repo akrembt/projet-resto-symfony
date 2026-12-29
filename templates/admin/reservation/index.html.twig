@@ -1,0 +1,28 @@
+{% extends 'admin/base.html.twig' %}
+{% block titre %}Réservations{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_reservation_ajouter') }}">Ajouter une réservation</a>{% endblock %}
+{% block body %}
+<form method="get" class="barre-filtres">
+    <input class="form-control" type="date" name="jour" value="{{ jour ? jour|date('Y-m-d') }}" aria-label="Jour">
+    <select class="form-select" name="statut" aria-label="Statut"><option value="">Tous les statuts</option>{% for s in statuts %}<option value="{{ s.value }}"{{ s == statut ? ' selected' }}>{{ s.libelle }}</option>{% endfor %}</select>
+    <button class="btn btn-secondary">Filtrer</button>
+</form>
+{% if reservations|length == 0 %}<p class="vide-message">Aucune réservation ne correspond.</p>{% else %}
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Date</th><th>Client</th><th class="text-end">Personnes</th><th>Table</th><th>Statut</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+    {% for r in reservations %}
+        <tr>
+            <td><strong>{{ r.debut|date('d/m/Y H:i') }}</strong></td>
+            <td><a href="{{ path('admin_client_voir', {id: r.client.id}) }}">{{ r.client.nomComplet }}</a>{% if r.note %}<br><span class="secondaire">{{ r.note }}</span>{% endif %}</td>
+            <td class="text-end">{{ r.personnes }}</td>
+            <td>{{ r.table.numero }}, {{ r.table.emplacement.libelle|lower }}</td>
+            <td>{{ include('partials/_statut.html.twig', {statut: r.statut}) }}</td>
+            <td class="actions">{% if r.statut.value == 'en_attente' %}<form method="post" class="d-inline" action="{{ path('admin_reservation_confirmer', {id: r.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('confirmer') }}"><button class="btn btn-sm btn-outline-secondary">Confirmer</button></form>{% endif %}{{ include('admin/_modifier.html.twig', {url: path('admin_reservation_modifier', {id: r.id}), nom: 'la réservation de ' ~ r.client.nomComplet}) }}{{ include('admin/_supprimer.html.twig', {url: path('admin_reservation_supprimer', {id: r.id}), nom: 'la réservation de ' ~ r.client.nomComplet}) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{{ include('partials/_pagination.html.twig', {liste: reservations}) }}
+{% endif %}
+{% endblock %}

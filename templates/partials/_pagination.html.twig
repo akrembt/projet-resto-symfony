@@ -1,0 +1,9 @@
+{% if liste.pages > 1 %}
+<nav aria-label="Pages" class="mt-4">
+    <ul class="pagination">
+        {% for p in 1..liste.pages %}
+            <li class="page-item{{ p == liste.page ? ' active' }}"><a class="page-link"{{ p == liste.page ? ' aria-current="page"' }} href="{{ path(app.current_route, app.request.query.all|merge({page: p})) }}">{{ p }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endif %}

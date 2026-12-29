@@ -1,0 +1,6 @@
+{% if plat.vegetarien or plat.epice %}
+<span class="etiquettes">
+    {% if plat.vegetarien %}<span class="vege"><i class="bi bi-leaf" aria-hidden="true"></i> Végétarien</span>{% endif %}
+    {% if plat.epice %}<span class="epice"><i class="bi bi-fire" aria-hidden="true"></i> Épicé</span>{% endif %}
+</span>
+{% endif %}

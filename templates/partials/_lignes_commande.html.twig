@@ -1,0 +1,8 @@
+<table class="table recap">
+    <thead><tr><th>Plat</th><th class="text-end">Quantité</th><th class="text-end">Prix</th></tr></thead>
+    <tbody>
+    {% for l in commande.lignes %}<tr><td>{{ l.nomPlat }}</td><td class="text-end">{{ l.quantite }}</td><td class="text-end">{{ l.sousTotal|dt }}</td></tr>{% endfor %}
+    {% if commande.fraisLivraison %}<tr><td colspan="2">Livraison</td><td class="text-end">{{ commande.fraisLivraison|dt }}</td></tr>{% endif %}
+    </tbody>
+    <tfoot><tr><th colspan="2">Total</th><td class="text-end"><strong>{{ commande.total|dt }}</strong></td></tr></tfoot>
+</table>

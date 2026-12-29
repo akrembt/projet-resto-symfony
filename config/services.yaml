@@ -1,0 +1,27 @@
+parameters:
+    # Coordonnées affichées sur le site : à remplacer par les vôtres.
+    resto:
+        nom: 'Jasmin & Braise'
+        adresse: '12 rue des Orangers, Tunis'
+        telephone: '+216 00 000 000'
+        email: 'contact@jasmin-braise.example'
+    dossier_plats: '%kernel.project_dir%/public/uploads/plats'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $dossierPlats: '%dossier_plats%'
+
+    App\:
+        resource: '../src/'
+        exclude: ['../src/Entity/', '../src/Enum/', '../src/Kernel.php']
+
+when@prod:
+    services:
+        # Les données de démonstration n'existent pas en production.
+        App\DataFixtures\:
+            resource: '../src/DataFixtures/'
+            autoconfigure: false
+            abstract: true
