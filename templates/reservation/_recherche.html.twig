@@ -1,0 +1,5 @@
+<form method="get" action="{{ path('app_reserver') }}" class="recherche-table"{{ auto ? ' data-auto-envoi' }}>
+    <div><label class="form-label" for="date">Jour</label><input class="form-control" type="date" id="date" name="date" value="{{ jour|date('Y-m-d') }}" min="{{ min|date('Y-m-d') }}" max="{{ max|date('Y-m-d') }}" required></div>
+    <div><label class="form-label" for="personnes">Personnes</label><input class="form-control" type="number" id="personnes" name="personnes" value="{{ personnes }}" min="1" max="20" required></div>
+    <button class="btn btn-primary"{{ auto ? ' data-sans-js' }}>{{ bouton }}</button>
+</form>

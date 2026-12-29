@@ -1,0 +1,7 @@
+{% extends 'compte/base.html.twig' %}
+{% block compte %}
+<div class="etroit-gauche">
+    <h2>Changer de mot de passe</h2>
+    {{ form_start(form) }}{{ form_widget(form) }}<button class="btn btn-primary mt-2">Changer le mot de passe</button>{{ form_end(form) }}
+</div>
+{% endblock %}

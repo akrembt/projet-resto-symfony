@@ -1,0 +1,7 @@
+{% extends 'compte/base.html.twig' %}
+{% block compte %}
+<div class="etroit-gauche">
+    {{ form_start(form) }}{{ form_widget(form) }}<button class="btn btn-primary mt-2">Enregistrer</button>{{ form_end(form) }}
+    <p class="mt-4"><a href="{{ path('app_compte_mdp') }}">Changer de mot de passe</a></p>
+</div>
+{% endblock %}

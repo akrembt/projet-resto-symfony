@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ plat.nom }}, {{ resto.nom }}{% endblock %}
+{% block body %}
+<article class="container section fiche">
+    <div>{{ include('partials/_assiette.html.twig', {chargement: 'eager'}) }}</div>
+    <div>
+        <p><a class="lien" href="{{ path('app_carte', {categorie: plat.categorie.id}) }}">{{ plat.categorie.nom }}</a></p>
+        <h1>{{ plat.nom }}</h1>
+        <p class="fiche-description">{{ plat.description|nl2br }}</p>
+        {{ include('partials/_etiquettes.html.twig') }}
+        <p class="prix prix-grand">{{ plat.prix|dt }}</p>
+        {% if plat.disponible %}{{ include('partials/_ajouter.html.twig', {quantite: true}) }}
+        {% else %}<p class="vide-message">Ce plat n'est pas disponible en ce moment.</p>{% endif %}
+    </div>
+</article>
+{% endblock %}

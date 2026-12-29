@@ -1,0 +1,12 @@
+<li class="plat">
+    <a class="plat-image" href="{{ path('app_plat', {id: plat.id}) }}" tabindex="-1" aria-hidden="true">{{ include('partials/_assiette.html.twig') }}</a>
+    <div class="plat-texte">
+        <h3><a href="{{ path('app_plat', {id: plat.id}) }}">{{ plat.nom }}</a></h3>
+        <p>{{ plat.description|length > 120 ? plat.description|slice(0, 117) ~ '…' : plat.description }}</p>
+        {{ include('partials/_etiquettes.html.twig') }}
+    </div>
+    <div class="plat-achat">
+        <span class="prix">{{ plat.prix|dt }}</span>
+        {{ include('partials/_ajouter.html.twig') }}
+    </div>
+</li>

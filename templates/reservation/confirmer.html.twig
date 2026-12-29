@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block title %}Confirmer la réservation, {{ resto.nom }}{% endblock %}
+{% block body %}
+<div class="container section etroit">
+    <h1>Confirmer la réservation</h1>
+    <p class="recap-table">{{ debut|date_fr|capitalize }}, pour {{ personnes }} personne{{ personnes > 1 ? 's' }}, au nom de {{ app.user.nomComplet }}.</p>
+    <form method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('reserver') }}">
+        <label class="form-label" for="note">Une remarque ? (allergie, anniversaire, chaise haute)</label>
+        <textarea class="form-control mb-4" id="note" name="note" rows="3" maxlength="500"></textarea>
+        <button class="btn btn-primary btn-lg">Réserver</button>
+        <a class="lien ms-3" href="{{ path('app_reserver', {date: debut|date('Y-m-d'), personnes}) }}">Changer d'heure</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Réserver une table, {{ resto.nom }}{% endblock %}
+{% block body %}
+<div class="container section etroit">
+    <h1>Réserver une table</h1>
+    {{ include('reservation/_recherche.html.twig', {bouton: 'Afficher les créneaux', auto: true}) }}
+    <h2 class="mt-5">{{ jour|date_fr('EEEE d MMMM')|capitalize }}</h2>
+    {% if not ouvert %}
+        <p class="vide-message">Le restaurant est fermé le lundi. Choisissez un autre jour.</p>
+    {% else %}
+        {% set libres = 0 %}
+        {% for service, creneaux in services %}
+            <h3 class="h5 mt-4">{{ service }}</h3>
+            <ul class="creneaux">
+                {% for c in creneaux %}
+                    <li>{% if c.libre %}{% set libres = libres + 1 %}<a class="creneau" href="{{ path('app_reserver_confirmer', {debut: c.debut|date('Y-m-d\\TH:i'), personnes}) }}">{{ c.debut|date('H:i') }}</a>
+                    {% else %}<span class="creneau complet" title="Indisponible"><span class="visually-hidden">Indisponible : </span>{{ c.debut|date('H:i') }}</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+        {% if libres == 0 %}<p class="vide-message">Plus de table pour {{ personnes }} ce jour-là. Essayez une autre date, ou appelez-nous pour un grand groupe.</p>
+        {% else %}<p class="secondaire mt-4">Les heures barrées sont passées ou complètes. La table est gardée deux heures.</p>{% endif %}
+    {% endif %}
+</div>
+{% endblock %}

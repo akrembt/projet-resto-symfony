@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon compte, {{ resto.nom }}{% endblock %}
+{% block body %}
+<div class="container section">
+    <h1>Bonjour {{ app.user.prenom }}</h1>
+    <ul class="onglets">
+        {% set r = app.current_route %}
+        <li><a href="{{ path('app_compte_commandes') }}"{{ r starts with 'app_compte_commande' ? ' aria-current="page"' }}>Mes commandes</a></li>
+        <li><a href="{{ path('app_compte_reservations') }}"{{ r starts with 'app_compte_reservation' ? ' aria-current="page"' }}>Mes réservations</a></li>
+        <li><a href="{{ path('app_compte') }}"{{ r in ['app_compte', 'app_compte_mdp'] ? ' aria-current="page"' }}>Mes informations</a></li>
+    </ul>
+    {% block compte %}{% endblock %}
+</div>
+{% endblock %}

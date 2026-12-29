@@ -1,0 +1,14 @@
+{% extends 'compte/base.html.twig' %}
+{% block compte %}
+<h2>Commande {{ commande.reference }}</h2>
+<p>{{ commande.creeLe|date_fr|capitalize }}. {{ commande.mode.libelle }}{% if commande.adresseLivraison %} : {{ commande.adresseLivraison }}{% endif %}.</p>
+<p>{{ include('partials/_statut.html.twig', {statut: commande.statut}) }}</p>
+<div class="etroit-gauche">
+    {{ include('partials/_lignes_commande.html.twig') }}
+    {% if commande.note %}<p>Votre remarque : {{ commande.note }}</p>{% endif %}
+    {% if commande.statut.value == 'en_attente' %}
+    <form method="post" action="{{ path('app_compte_commande_annuler', {reference: commande.reference}) }}" data-confirmer="Annuler cette commande ?">
+        <input type="hidden" name="_token" value="{{ csrf_token('annuler-commande') }}"><button class="btn btn-outline-danger">Annuler la commande</button>
+    </form>{% endif %}
+</div>
+{% endblock %}

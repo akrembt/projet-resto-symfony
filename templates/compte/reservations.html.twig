@@ -1,0 +1,9 @@
+{% extends 'compte/base.html.twig' %}
+{% block compte %}
+{% if reservations is empty %}<p class="vide-message">Aucune réservation pour l'instant. <a href="{{ path('app_reserver') }}">Réserver une table</a></p>{% else %}
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Date</th><th>Personnes</th><th>Table</th><th>Statut</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>{% for r in reservations %}<tr><td class="text-nowrap">{{ r.debut|date_fr('EEE d MMM y, HH:mm')|capitalize }}</td><td>{{ r.personnes }}</td><td>{{ r.table.emplacement.libelle }}, table {{ r.table.numero }}</td><td>{{ include('partials/_statut.html.twig', {statut: r.statut}) }}</td>
+        <td class="text-end">{% if r.estAnnulable %}<form method="post" action="{{ path('app_compte_reservation_annuler', {id: r.id}) }}" data-confirmer="Annuler cette réservation ?"><input type="hidden" name="_token" value="{{ csrf_token('annuler-reservation') }}"><button class="btn btn-sm btn-outline-danger">Annuler</button></form>{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div>{% endif %}
+{% endblock %}

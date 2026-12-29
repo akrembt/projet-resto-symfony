@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Commander, {{ resto.nom }}{% endblock %}
+{% block body %}
+<div class="container section">
+    <h1>Commander</h1>
+    <div class="deux-colonnes">
+        <div>
+            {{ form_start(form, {attr: {'data-mode-commande': ''}}) }}
+                {{ form_row(form.mode) }}
+                <div data-si-livraison>{{ form_row(form.adresseLivraison) }}</div>
+                {{ form_row(form.telephone) }}
+                {{ form_row(form.note) }}
+                <button class="btn btn-primary btn-lg">Envoyer la commande</button>
+            {{ form_end(form) }}
+        </div>
+        <aside class="encadre">
+            <h2 class="h4">Votre commande</h2>
+            <table class="table recap">
+                <tbody>{% for l in lignes %}<tr><td>{{ l.quantite }} × {{ l.plat.nom }}</td><td class="text-end">{{ l.sousTotal|dt }}</td></tr>{% endfor %}</tbody>
+                <tfoot><tr><th>Total</th><td class="text-end"><strong>{{ total|dt }}</strong></td></tr></tfoot>
+            </table>
+            <p class="secondaire mb-0">La livraison coûte {{ frais|dt }} de plus. Paiement à la remise de la commande.</p>
+        </aside>
+    </div>
+</div>
+{% endblock %}

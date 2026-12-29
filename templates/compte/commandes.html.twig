@@ -1,0 +1,8 @@
+{% extends 'compte/base.html.twig' %}
+{% block compte %}
+{% if commandes is empty %}<p class="vide-message">Aucune commande pour l'instant. <a href="{{ path('app_carte') }}">Voir la carte</a></p>{% else %}
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Commande</th><th>Date</th><th>Mode</th><th>Statut</th><th class="text-end">Total</th></tr></thead>
+    <tbody>{% for c in commandes %}<tr><td><a href="{{ path('app_compte_commande', {reference: c.reference}) }}">{{ c.reference }}</a></td><td>{{ c.creeLe|date('d/m/Y H:i') }}</td><td>{{ c.mode.libelle }}</td><td>{{ include('partials/_statut.html.twig', {statut: c.statut}) }}</td><td class="text-end">{{ c.total|dt }}</td></tr>{% endfor %}</tbody>
+</table></div>{% endif %}
+{% endblock %}

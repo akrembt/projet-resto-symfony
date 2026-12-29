@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+{% block title %}La carte, {{ resto.nom }}{% endblock %}
+{% block body %}
+<div class="container section">
+    <h1>La carte</h1>
+    {{ form_start(form, {attr: {class: 'filtres', novalidate: 'novalidate'}}) }}
+        {{ form_row(form.q) }}{{ form_row(form.categorie) }}{{ form_row(form.prixMax) }}{{ form_row(form.tri) }}
+        <div class="filtres-options">{{ form_row(form.vegetarien) }}{{ form_row(form.sansPiment) }}</div>
+        <div class="filtres-actions">
+            <button class="btn btn-secondary">Filtrer</button>
+            {% if app.request.query.count %}<a class="lien" href="{{ path('app_carte') }}">Tout afficher</a>{% endif %}
+        </div>
+    {{ form_end(form) }}
+
+    {% if plats is empty %}
+        <p class="vide-message">Aucun plat ne correspond à ces critères. Élargissez le prix ou retirez un filtre.</p>
+    {% elseif parCategorie %}
+        {% for groupe in plats|reduce((g, p) => g|merge({('c' ~ p.categorie.id): (g['c' ~ p.categorie.id] ?? [])|merge([p])}), {}) %}
+            <section class="categorie">
+                <h2>{{ groupe[0].categorie.nom }}</h2>
+                {% if groupe[0].categorie.description %}<p class="secondaire">{{ groupe[0].categorie.description }}</p>{% endif %}
+                <ul class="carte-liste">{% for plat in groupe %}{{ include('carte/_plat.html.twig') }}{% endfor %}</ul>
+            </section>
+        {% endfor %}
+    {% else %}
+        <ul class="carte-liste">{% for plat in plats %}{{ include('carte/_plat.html.twig') }}{% endfor %}</ul>
+    {% endif %}
+</div>
+{% endblock %}

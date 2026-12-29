@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ resto.nom }}, cuisine tunisienne à Tunis{% endblock %}
+{% block body %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-texte">
+            <h1>Le couscous du midi, la braise du soir</h1>
+            <p>Une cuisine tunisienne préparée chaque jour, à emporter, livrée chez vous ou servie à table.</p>
+            <div class="d-flex flex-wrap gap-3">
+                <a class="btn btn-primary btn-lg" href="{{ path('app_carte') }}">Commander</a>
+                <a class="btn btn-clair btn-lg" href="{{ path('app_reserver') }}">Réserver une table</a>
+            </div>
+        </div>
+        <div class="tablee" aria-hidden="true">
+            {% for plat in plats|slice(0, 5) %}{{ include('partials/_assiette.html.twig', {plat, classe: 'place-' ~ [2, 3, 1, 4, 5][loop.index0], chargement: 'eager'}) }}{% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if plats %}
+<section class="container section">
+    <h2>Les plats que l'on vient chercher</h2>
+    <ul class="carte-liste">
+        {% for plat in plats %}{{ include('carte/_plat.html.twig') }}{% endfor %}
+    </ul>
+    <p class="mt-4"><a class="lien" href="{{ path('app_carte') }}">Voir toute la carte</a></p>
+</section>
+{% endif %}
+
+<section class="reserver-bande">
+    <div class="container">
+        <div>
+            <h2>Réserver une table</h2>
+            <p class="mb-0">Choisissez un jour et le nombre de personnes : les créneaux libres s'affichent tout de suite.</p>
+        </div>
+        {{ include('reservation/_recherche.html.twig', {jour: prochainJour, min: date('today'), max: date('+60 days'), personnes: 2, bouton: 'Voir les créneaux', auto: false}) }}
+    </div>
+</section>
+{% endblock %}
